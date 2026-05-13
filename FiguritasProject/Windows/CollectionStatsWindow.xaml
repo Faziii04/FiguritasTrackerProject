@@ -1,0 +1,112 @@
+<Window x:Class="FiguritasProject.Windows.CollectionStatsWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d"
+        Title="Collection Statistics"
+        Height="420" Width="520"
+        WindowStartupLocation="CenterOwner"
+        ResizeMode="NoResize"
+        Background="{StaticResource BackgroundBrush}">
+    <Grid Margin="0">
+        <Border Background="White" CornerRadius="12" Margin="16"
+                BorderBrush="#E0E0E0" BorderThickness="1">
+            <Border.Effect>
+                <DropShadowEffect BlurRadius="15" Opacity="0.06" ShadowDepth="3" Color="#000000"/>
+            </Border.Effect>
+            <Grid Margin="24">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+                <!-- Title -->
+                <StackPanel Grid.Row="0" Margin="0,0,0,20">
+                    <TextBlock Text="📊 Collection Progress"
+                               FontSize="22"
+                               FontWeight="Bold"
+                               HorizontalAlignment="Center"/>
+                    <TextBlock x:Name="ProgressText"
+                               Text="0% complete"
+                               FontSize="13"
+                               Foreground="{StaticResource TextSecondaryBrush}"
+                               HorizontalAlignment="Center"
+                               Margin="0,4,0,0"/>
+                </StackPanel>
+
+                <!-- Stats Grid -->
+                <Grid Grid.Row="1">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+
+                    <!-- Total Stickers -->
+                    <Border Grid.Row="0" Grid.Column="0"
+                            CornerRadius="10" Padding="16" Margin="5"
+                            BorderBrush="#90CAF9" BorderThickness="2"
+                            Background="#E3F2FD">
+                        <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
+                            <TextBlock x:Name="TotalText" Text="0" FontSize="34" FontWeight="Bold"
+                                       Foreground="#1976D2" HorizontalAlignment="Center"/>
+                            <TextBlock Text="Total Stickers" FontSize="13" Foreground="#555"
+                                       HorizontalAlignment="Center" Margin="0,4,0,0"/>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- Owned -->
+                    <Border Grid.Row="0" Grid.Column="1"
+                            CornerRadius="10" Padding="16" Margin="5"
+                            BorderBrush="#81C784" BorderThickness="2"
+                            Background="#E8F5E9">
+                        <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
+                            <TextBlock x:Name="OwnedText" Text="0" FontSize="34" FontWeight="Bold"
+                                       Foreground="#388E3C" HorizontalAlignment="Center"/>
+                            <TextBlock Text="✅ Owned" FontSize="13" Foreground="#555"
+                                       HorizontalAlignment="Center" Margin="0,4,0,0"/>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- Repeated -->
+                    <Border Grid.Row="1" Grid.Column="0"
+                            CornerRadius="10" Padding="16" Margin="5"
+                            BorderBrush="#FFD54F" BorderThickness="2"
+                            Background="#FFF8E1">
+                        <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
+                            <TextBlock x:Name="RepeatedText" Text="0" FontSize="34" FontWeight="Bold"
+                                       Foreground="#F9A825" HorizontalAlignment="Center"/>
+                            <TextBlock Text="🟡 Repeated" FontSize="13" Foreground="#555"
+                                       HorizontalAlignment="Center" Margin="0,4,0,0"/>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- Missing -->
+                    <Border Grid.Row="1" Grid.Column="1"
+                            CornerRadius="10" Padding="16" Margin="5"
+                            BorderBrush="#EF9A9A" BorderThickness="2"
+                            Background="#FFEBEE">
+                        <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
+                            <TextBlock x:Name="MissingText" Text="0" FontSize="34" FontWeight="Bold"
+                                       Foreground="#D32F2F" HorizontalAlignment="Center"/>
+                            <TextBlock Text="❌ Missing" FontSize="13" Foreground="#555"
+                                       HorizontalAlignment="Center" Margin="0,4,0,0"/>
+                        </StackPanel>
+                    </Border>
+                </Grid>
+
+                <!-- Progress Bar -->
+                <StackPanel Grid.Row="2" Margin="0,16,0,0">
+                    <ProgressBar x:Name="ProgressBar" Height="18" Minimum="0" Maximum="100"
+                                 Foreground="#43A047" Background="#E0E0E0"
+                                 BorderBrush="#BDBDBD" BorderThickness="1"/>
+                </StackPanel>
+            </Grid>
+        </Border>
+    </Grid>
+</Window>

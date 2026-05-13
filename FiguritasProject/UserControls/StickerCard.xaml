@@ -1,0 +1,141 @@
+<UserControl x:Class="FiguritasProject.UserControls.StickerCard"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             mc:Ignorable="d"
+             Width="150" Height="195"
+             d:DesignWidth="150" d:DesignHeight="195">
+    <Border x:Name="CardBorder"
+            CornerRadius="10"
+            BorderThickness="1"
+            BorderBrush="#E0E0E0"
+            Background="White"
+            Padding="8"
+            Margin="6"
+            Cursor="Hand">
+        <Border.Style>
+            <Style TargetType="Border">
+                <Style.Triggers>
+                    <Trigger Property="IsMouseOver" Value="True">
+                        <Setter Property="BorderBrush" Value="{StaticResource PrimaryLightBrush}"/>
+                        <Setter Property="Effect">
+                            <Setter.Value>
+                                <DropShadowEffect BlurRadius="10" Opacity="0.15" ShadowDepth="2" Color="{StaticResource PrimaryColor}"/>
+                            </Setter.Value>
+                        </Setter>
+                    </Trigger>
+                </Style.Triggers>
+            </Style>
+        </Border.Style>
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+
+            <!-- Player Image Placeholder -->
+            <Border Grid.Row="0"
+                    Width="72" Height="72"
+                    CornerRadius="36"
+                    Background="#F0F0F0"
+                    BorderBrush="#E0E0E0"
+                    BorderThickness="1"
+                    Margin="0,6,0,6"
+                    HorizontalAlignment="Center">
+                <TextBlock Text="👤"
+                           FontSize="28"
+                           HorizontalAlignment="Center"
+                           VerticalAlignment="Center"/>
+            </Border>
+
+            <!-- Player Name -->
+            <TextBlock x:Name="PlayerNameText"
+                       Grid.Row="1"
+                       Text="Player Name"
+                       FontWeight="SemiBold"
+                       FontSize="12"
+                       TextAlignment="Center"
+                       TextWrapping="Wrap"
+                       HorizontalAlignment="Center"
+                       VerticalAlignment="Center"
+                       Margin="2,0"/>
+
+            <!-- Position Badge -->
+            <Border x:Name="PositionBadge"
+                    Grid.Row="2"
+                    CornerRadius="4"
+                    Background="#E3F2FD"
+                    Padding="8,2"
+                    Margin="0,4,0,2"
+                    HorizontalAlignment="Center">
+                <TextBlock x:Name="PositionText"
+                           Text="FWD"
+                           FontSize="10"
+                           FontWeight="Bold"
+                           Foreground="#1565C0"/>
+            </Border>
+
+            <!-- Quantity / Status Row -->
+            <Grid Grid.Row="3" Margin="0,2,0,4">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <!-- Quantity / Status -->
+                <Border x:Name="StatusBadge"
+                        Grid.Column="0"
+                        CornerRadius="4"
+                        Background="#BDBDBD"
+                        Padding="8,2"
+                        Margin="0,0,4,0"
+                        HorizontalAlignment="Stretch">
+                    <TextBlock x:Name="StatusText"
+                               Text="Not tracked"
+                               FontSize="10"
+                               FontWeight="Bold"
+                               Foreground="White"
+                               HorizontalAlignment="Center"/>
+                </Border>
+
+                <!-- Add (+) Button -->
+                <Button x:Name="AddButton"
+                        Grid.Column="1"
+                        Content="+"
+                        Width="26" Height="26"
+                        FontSize="16"
+                        FontWeight="Bold"
+                        Foreground="White"
+                        Background="{StaticResource AccentBrush}"
+                        BorderThickness="0"
+                        Padding="0"
+                        VerticalAlignment="Center"
+                        Cursor="Hand"
+                        ToolTip="Add one more copy"
+                        Click="AddButton_Click">
+                    <Button.Template>
+                        <ControlTemplate TargetType="Button">
+                            <Border x:Name="border"
+                                    Background="{TemplateBinding Background}"
+                                    BorderBrush="{TemplateBinding BorderBrush}"
+                                    BorderThickness="{TemplateBinding BorderThickness}"
+                                    CornerRadius="13"
+                                    Width="{TemplateBinding Width}"
+                                    Height="{TemplateBinding Height}">
+                                <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                            </Border>
+                            <ControlTemplate.Triggers>
+                                <Trigger Property="IsMouseOver" Value="True">
+                                    <Setter TargetName="border" Property="Background" Value="#FF8F00"/>
+                                </Trigger>
+                            </ControlTemplate.Triggers>
+                        </ControlTemplate>
+                    </Button.Template>
+                </Button>
+            </Grid>
+        </Grid>
+    </Border>
+</UserControl>
